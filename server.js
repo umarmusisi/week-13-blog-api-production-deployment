@@ -6,6 +6,7 @@ const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
+const PORT = process.env.PORT || 3003;
 
 // MIDDLEWARE
 app.use(express.json());
@@ -17,8 +18,10 @@ app.use(express.json());
 
 // ROUTES
 const articleRoutes = require('./routes/articleRoutes');
+const userRoute = require('./routes/userRoute');
 
-app.use('/api/articles', articleRoutes);
+app.use('/api', articleRoutes);
+app.use('/api/auth', userRoute);
 
 
 // HOME ROUTE
@@ -49,7 +52,7 @@ const startServer = async () => {
 
 startServer();
 
-const PORT = process.env.PORT || 3003;
+//const PORT = process.env.PORT || 3003;
 
 //app.listen(PORT, () => {
     //console.log(`Server running on port ${PORT}`);

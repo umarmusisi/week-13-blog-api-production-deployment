@@ -30,6 +30,13 @@ const articleSchema = new mongoose.Schema({
     tags: {
         type: [String],
         default: []
+    },
+
+    // Reference to the user who created the article
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
     }
 
 }, {

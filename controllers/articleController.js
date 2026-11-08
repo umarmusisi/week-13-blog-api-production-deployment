@@ -4,14 +4,17 @@ const mongoose = require('mongoose');
 // 1. CREATE ARTICLE
 const createArticle = async (req, res) => {
     try {
-        const article = await Article.create(req.body);
+        const article = await Article.create({
+            ...req.body,
+            author: req.user.name,
+            userId: req.user.userId
+        });
 
         res.status(201).json({
             success: true,
             message: 'Article created successfully',
             data: article
         });
-
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -20,7 +23,6 @@ const createArticle = async (req, res) => {
         });
     }
 };
-
 
 // 2. GET ALL ARTICLES
 const getArticles = async (req, res) => {
@@ -32,7 +34,6 @@ const getArticles = async (req, res) => {
             count: articles.length,
             data: articles
         });
-
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -41,7 +42,6 @@ const getArticles = async (req, res) => {
         });
     }
 };
-
 
 // 3. GET SINGLE ARTICLE
 const getArticleById = async (req, res) => {
@@ -68,7 +68,6 @@ const getArticleById = async (req, res) => {
             success: true,
             data: article
         });
-
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -77,7 +76,6 @@ const getArticleById = async (req, res) => {
         });
     }
 };
-
 
 // 4. UPDATE ARTICLE
 const updateArticle = async (req, res) => {
@@ -91,8 +89,12 @@ const updateArticle = async (req, res) => {
             });
         }
 
-        const article = await Article.findByIdAndUpdate(
-            id,
+        // Only the article owner can update it
+        const article = await Article.findOneAndUpdate(
+            {
+                _id: id,
+                userId: req.user.userId
+            },
             req.body,
             {
                 new: true,
@@ -103,7 +105,7 @@ const updateArticle = async (req, res) => {
         if (!article) {
             return res.status(404).json({
                 success: false,
-                message: 'Article not found'
+                message: 'Article not found or you are not authorized to update it'
             });
         }
 
@@ -112,7 +114,6 @@ const updateArticle = async (req, res) => {
             message: 'Article updated successfully',
             data: article
         });
-
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -121,7 +122,6 @@ const updateArticle = async (req, res) => {
         });
     }
 };
-
 
 // 5. DELETE ARTICLE
 const deleteArticle = async (req, res) => {
@@ -135,12 +135,16 @@ const deleteArticle = async (req, res) => {
             });
         }
 
-        const article = await Article.findByIdAndDelete(id);
+        // Only the article owner can delete it
+        const article = await Article.findOneAndDelete({
+            _id: id,
+            userId: req.user.userId
+        });
 
         if (!article) {
             return res.status(404).json({
                 success: false,
-                message: 'Article not found'
+                message: 'Article not found or you are not authorized to delete it'
             });
         }
 
@@ -148,7 +152,6 @@ const deleteArticle = async (req, res) => {
             success: true,
             message: 'Article deleted successfully'
         });
-
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -163,7 +166,6 @@ const searchArticles = async (req, res) => {
     try {
         const { q } = req.query;
 
-        // Check if search query is provided
         if (!q || !q.trim()) {
             return res.status(400).json({
                 success: false,
@@ -171,7 +173,6 @@ const searchArticles = async (req, res) => {
             });
         }
 
-        // Search articles using MongoDB text search
         const articles = await Article.find({
             $text: { $search: q }
         });
@@ -181,7 +182,6 @@ const searchArticles = async (req, res) => {
             count: articles.length,
             data: articles
         });
-
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -191,8 +191,6 @@ const searchArticles = async (req, res) => {
     }
 };
 
-
-// EXPORT CONTROLLER FUNCTIONS
 module.exports = {
     createArticle,
     getArticles,

@@ -1,42 +1,7 @@
-/* const express = require('express');
-
-const router = express.Router();
-
-// Import controller functions
-const {
-    createArticle,
-    getArticles,
-    getArticleById,
-    updateArticle,
-    deleteArticle
-} = require('../controllers/articleController');
-
-
-// CREATE ARTICLE
-router.post('/', createArticle);
-
-// GET ALL ARTICLES
-router.get('/', getArticles);
-
-// GET SINGLE ARTICLE
-router.get('/:id', getArticleById);
-
-// UPDATE ARTICLE
-router.put('/:id', updateArticle);
-
-// DELETE ARTICLE
-router.delete('/:id', deleteArticle);
-
-
-module.exports = router;
-
-*/
-//Article Routes with Validations
 const express = require('express');
-
 const router = express.Router();
 
-// Import controllers
+// Controllers
 const {
     createArticle,
     getArticles,
@@ -46,30 +11,30 @@ const {
     searchArticles
 } = require('../controllers/articleController');
 
-// Import validation middleware
+// Middleware
 const {
     validateCreateArticle,
     validateUpdateArticle
 } = require('../middleware/validateArticle');
 
+const requireAuth = require('../middleware/requireAuth');
 
 // CREATE ARTICLE
-router.post('/', validateCreateArticle, createArticle);
+router.post('/', requireAuth, validateCreateArticle, createArticle);
 
 // GET ALL ARTICLES
-router.get('/', getArticles);
+router.get('/', requireAuth, getArticles);
 
 // SEARCH ARTICLES
-router.get('/search', searchArticles);
+router.get('/search', requireAuth, searchArticles);
 
 // GET SINGLE ARTICLE
-router.get('/:id', getArticleById);
+router.get('/:id', requireAuth, getArticleById);
 
 // UPDATE ARTICLE
-router.put('/:id', validateUpdateArticle, updateArticle);
+router.put('/:id', requireAuth, validateUpdateArticle, updateArticle);
 
 // DELETE ARTICLE
-router.delete('/:id', deleteArticle);
-
+router.delete('/:id', requireAuth, deleteArticle);
 
 module.exports = router;

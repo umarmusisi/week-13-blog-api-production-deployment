@@ -14,11 +14,6 @@ const articleSchema = Joi.object({
         .min(10)
         .required(),
 
-    author: Joi.string()
-        .trim()
-        .min(2)
-        .required(),
-
     category: Joi.string()
         .trim()
         .required(),
@@ -56,7 +51,7 @@ const validateUpdateArticle = (req, res, next) => {
 
     const updateSchema = articleSchema
         .fork(
-            ['title', 'content', 'author', 'category'],
+            ['title', 'content', 'category'],
             field => field.optional()
         )
         .min(1);
