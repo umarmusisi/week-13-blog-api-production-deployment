@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const env = require('../config/env');
 
 const requireAuth = (req, res, next) => {
 
@@ -18,7 +19,7 @@ const requireAuth = (req, res, next) => {
         const token = authHeader.split(' ')[1];
 
         // Verify JWT
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = jwt.verify(token, env.JWT_SECRET);
 
         // Attach authenticated user information to request
         req.user = decoded;

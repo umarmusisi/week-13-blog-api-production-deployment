@@ -1,4 +1,5 @@
 const User = require('../models/user.js');
+const env = require('../config/env');
 const Joi = require('joi');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
@@ -10,7 +11,7 @@ const generateToken = (user) => {
             userId: user._id,
             name: user.name
         },
-        process.env.JWT_SECRET,
+        env.JWT_SECRET,
         {
             expiresIn: '7d'
         }

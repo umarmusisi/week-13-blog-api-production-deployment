@@ -1,2 +1,21 @@
+# Dependencies
 node_modules/
+
+#Screenshots
+screenshots/
+screenshots-Auth/
+
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# System files
+.DS_Store
+
+# Test coverage
+coverage/
