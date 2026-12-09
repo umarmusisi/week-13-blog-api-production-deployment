@@ -1,3 +1,4 @@
+const { deleteFromCloudinary } = require('../services/cloudinaryService');
 const Article = require('../models/Article');
 const mongoose = require('mongoose');
 
@@ -128,6 +129,7 @@ const deleteArticle = async (req, res) => {
     try {
         const { id } = req.params;
 
+        // Validate article ID
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return res.status(400).json({
                 success: false,
@@ -148,10 +150,31 @@ const deleteArticle = async (req, res) => {
             });
         }
 
+        // Delete associated images from Cloudinary
+        const cleanupResults = await Promise.allSettled(
+            article.images.map(image =>
+                deleteFromCloudinary(image.publicId)
+            )
+        );
+
+        // Log any failed Cloudinary deletions
+        cleanupResults.forEach((result, index) => {
+            if (result.status === 'rejected') {
+                console.error(
+                    `Failed to delete Cloudinary image ${article.images[index].publicId}:`,
+                    result.reason
+                );
+            }
+        });
+
         res.status(200).json({
             success: true,
-            message: 'Article deleted successfully'
+            message: 'Article deleted successfully',
+            imageCleanup: cleanupResults.every(
+                result => result.status === 'fulfilled'
+            ) ? 'successful' : 'partially failed'
         });
+
     } catch (error) {
         res.status(500).json({
             success: false,
@@ -160,7 +183,6 @@ const deleteArticle = async (req, res) => {
         });
     }
 };
-
 // 6. SEARCH ARTICLES
 const searchArticles = async (req, res) => {
     try {
