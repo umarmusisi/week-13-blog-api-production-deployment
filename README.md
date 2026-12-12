@@ -4,7 +4,7 @@ A RESTful Blog API built with Node.js, Express.js and MongoDB. The application s
 
 ## Live Deployment
 
-**Live API:** https://week-13-blog-api-media-enhanced.onrender.com/
+**Live API:** https://week-13-blog-api-production-deployment.onrender.com
 
 **GitHub Repository:** https://github.com/umarmusisi/week-13-blog-api-production-deployment
 
@@ -114,13 +114,13 @@ week8-blog-api/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/umarmusisi/week-12-blog-api-media-enhanced.git
+git clone https://github.com/umarmusisi/week-13-blog-api-production-deployment.git
 ```
 
 ### 2. Navigate into the project
 
 ```bash
-cd week-12-blog-api-media-enhanced
+cd week-13-blog-api-production-deployment
 ```
 
 ### 3. Install dependencies
@@ -140,7 +140,7 @@ cp .env.example .env
 Update the variables with your own configuration:
 
 ```env
-PORT=3003
+PORT=3000
 
 MONGODB_URI=mongodb://127.0.0.1:27017/week8_blog_api
 
@@ -185,7 +185,7 @@ npm start
 **Base URL:**
 
 ```text
-https://week-12-blog-api-media-enhanced.onrender.com
+https://week-13-blog-api-production-deployment.onrender.com
 ```
 
 ### 1. Welcome Endpoint
@@ -475,7 +475,7 @@ The application connects to MongoDB and uses Cloudinary for media storage.
 
 **Live API:**
 
-https://week-12-blog-api-media-enhanced.onrender.com/
+https://week-13-blog-api-production-deployment.onrender.com
 
 ## Testing
 
